@@ -1,5 +1,7 @@
 == Welcome to ServiceWire ==
 
+(Note: This wiki content was imported and needs to be cleaned up. Please excuse the refactoring mess.)
+
 ServiceWire is a very fast and light weight service host and dynamic client library that simplifies the development and use of high performance remote procedure call (RPC) communication between .NET processes over Named Pipes or TCP/IP.
 
 * [[Why_ServiceWire|Why ServiceWire]]
