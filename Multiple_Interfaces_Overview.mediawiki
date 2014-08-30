@@ -1,0 +1,12 @@
+ServiceWire is able to host multiple services on one end point as shown below. 
+
+'''Warning''': You cannot host multiple instances of the same interface on the same end point. An exception will be thrown if you try.
+
+<syntaxhighlight lang=csharp>
+   var tcphost = new TcpHost(ipEndpoint, logger, stats);
+   tcphost.AddService<INetTester>(tester);
+   tcphost.AddService<IMyTester>(mytester);
+</syntaxhighlight>
+
+
+This allows you to follow the interface segregation principle. Your implementation class could easily implement multiple interfaces and expose those interfaces as separate services.
