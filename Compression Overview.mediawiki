@@ -1,7 +1,6 @@
 ServiceWire allows you to compress large payloads. By default, compression is turned off. If you have a very fast network, using compression will generally not help you. However, if you are transmitting large amounts of data over a slower connection, e.g. the Internet, then you may want to consider turning on compression and setting the compression size threashold as shown below.
 
-
-<syntaxhighlight lang=csharp>
+```C#
    var useCompression = true;
    var compressionThreshold = 131072; //128KB
 
@@ -13,6 +12,5 @@ ServiceWire allows you to compress large payloads. By default, compression is tu
    nphost.AddService<INetTester>(tester);
    nphost.AddService<IMyTester>(mytester);
    nphost.Open();
-</syntaxhighlight>
-
+```
 When enabled as shown in the above code, parameters or return values that exceed 128KB will be Gzipped before going over the wire.
