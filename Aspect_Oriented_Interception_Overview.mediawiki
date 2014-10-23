@@ -3,7 +3,7 @@ Your preferred inversion of control container may already provide aspect oriente
 Here is an example of how to use ServiceWire's interception and cross cutting concerns to introduce pre- and post- and exception handling aspects.
 
 ```C#
-[Test]
+   [Test]
    public void SimpleTest()
    {
       var preInvokeInfo = string.Empty;
