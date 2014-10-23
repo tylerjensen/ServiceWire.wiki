@@ -24,7 +24,7 @@ ServiceWire is a very fast and light weight service host and dynamic client libr
 
 * [[Getting_Started|Getting Started]]
 * [[Reference|Reference Documentation]]
-* [[Best_Practices|Best Practices]]
+* [[Best-Practices|Best Practices]]
 
 == Quick Start ==
 '''Write an interface like this:'''
