@@ -18,7 +18,8 @@ Here is an example of how to use ServiceWire's interception and cross cutting co
       {
          postInvokeInfo = methodName + "_postInvokeInfo";
       };
-      cc.ExceptionHandler = (instanceId, methodName, parameters, exception) =>
+      cc.ExceptionHandler = (instanceId, methodName, 
+         parameters, exception) =>
       {
          exceptionHandlerInfo = methodName + "_exceptionHandlerInfo";
          return false; //do not throw
