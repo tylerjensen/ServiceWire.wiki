@@ -16,53 +16,49 @@ ServiceWire is a very fast and light weight service host and dynamic client libr
 * [[Fast_Serialization_Overview|Very fast serialization]]
 * [[Multiple_Interfaces_Overview|Host multiple service interfaces on single endpoint]]
 * [[Singleton_Hosting_Overview|Singleton hosting on multiple protocols and endpoints]]
-* [[Aspect_Oriented_Interception_Overview|Aspect oriented interceptor with pre-, post- and exception handling cross cutting]]
+* [[AOP_Interception|Aspect oriented interceptor with pre-, post- and exception handling cross cutting]]
 * Injectable [[Logging_Overview|Logging]] and [[Stats_Overview|Performance Instrumentation]]
 * [[Compression_Overview|Optional parameter and return value compression]]
 
 ''' Documentation: '''
 
-* [[GettingStarted|Getting Started]]
+* [[Getting_Started|Getting Started]]
 * [[Reference|Reference Documentation]]
 * [[Best_Practices|Best Practices]]
 
 == Quick Start ==
 '''Write an interface like this:'''
 
-<syntaxhighlight lang=csharp>
-public interface IMyService
-{
-    Guid GetId(string source, double weight, int quantity, DateTime dt);
-    TestResponse Get(Guid id, string label, double weight, out long quantity);
-    long TestLong(out long id1, out long id2);
-    List<string> GetItems(Guid id);
-}
-</syntaxhighlight>
-
+```C#
+   public interface IMyService
+   {
+       Guid GetId(string source, double weight, int quantity, DateTime dt);
+       TestResponse Get(Guid id, string label, double weight, out long quantity);
+       long TestLong(out long id1, out long id2);
+       List<string> GetItems(Guid id);
+   }
+```
 
 '''Write your implementation and then host it this easily:'''
 
-<syntaxhighlight lang=csharp>
-var tcphost = new TcpHost(ipEndpoint, logger, stats);
-tcphost.AddService<IMyService>(myService);
-</syntaxhighlight>
-
+```C#
+   var tcphost = new TcpHost(ipEndpoint, logger, stats);
+   tcphost.AddService<IMyService>(myService);
+```
 
 '''Then write your client code to use the service this easily:'''
 
-<syntaxhighlight lang=csharp>
-using (var client = new TcpClient<IMyService>(ipEndpoint))
-{
-    var id = client.GetId("test1", 3.314, 42);
-    int q2 = 4;
-    var response = client.Get(id, "mirror", 4.123, out q2)
-    var list = client.GetItems(id, new int[] { 3, 6, 9 });
-}
-</syntaxhighlight>
-
+```C#
+   using (var client = new TcpClient<IMyService>(ipEndpoint))
+   {
+       var id = client.GetId("test1", 3.314, 42);
+       int q2 = 4;
+       var response = client.Get(id, "mirror", 4.123, out q2)
+       var list = client.GetItems(id, new int[] { 3, 6, 9 });
+   }
+```
 
 == Key Sites ==
 * [//www.nuget.org/packages/ServiceWire ServiceWire NuGet package]
-* [https://github.com/duovia/ServiceWire ServiceWire source code]
-* [//www.duovia.net Owner of ServiceWire]
+* [https://github.com/tylerjensen/ServiceWire ServiceWire source code]
 * [//www.tsjensen.com/blog Author of ServiceWire]
