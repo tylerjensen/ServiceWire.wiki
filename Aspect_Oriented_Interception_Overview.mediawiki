@@ -2,41 +2,40 @@ Your preferred inversion of control container may already provide aspect oriente
 
 Here is an example of how to use ServiceWire's interception and cross cutting concerns to introduce pre- and post- and exception handling aspects.
 
-<syntaxhighlight lang=csharp>
+```C#
 [Test]
-public void SimpleTest()
-{
-   var preInvokeInfo = string.Empty;
-   var postInvokeInfo = string.Empty;
-   var exceptionHandlerInfo = string.Empty;
-   var cc = new CrossCuttingConcerns();
-   cc.PreInvoke = (instanceId, methodName, parameters) => 
+   public void SimpleTest()
    {
-      preInvokeInfo = methodName + "_preInvokeInfo";
-   };
-   cc.PostInvoke = (instanceId, methodName, parameters) =>
-   {
-      postInvokeInfo = methodName + "_postInvokeInfo";
-   };
-   cc.ExceptionHandler = (instanceId, methodName, parameters, exception) =>
-   {
-      exceptionHandlerInfo = methodName + "_exceptionHandlerInfo";
-      return false; //do not throw
-   };
-   var t = Interceptor.Intercept<ISimpleMath>(new SimpleMath(), cc);
-   var a = t.Add(1, 2);
-
-   Assert.IsNotNullOrEmpty(preInvokeInfo);
-   Assert.IsNotNullOrEmpty(postInvokeInfo);
-   Assert.IsNullOrEmpty(exceptionHandlerInfo);
-
-   var b = t.Divide(4, 0);
-
-   Assert.IsNotNullOrEmpty(preInvokeInfo);
-   Assert.IsNotNullOrEmpty(postInvokeInfo);
-   Assert.IsNotNullOrEmpty(exceptionHandlerInfo);
-}
-</syntaxhighlight>
-
+      var preInvokeInfo = string.Empty;
+      var postInvokeInfo = string.Empty;
+      var exceptionHandlerInfo = string.Empty;
+      var cc = new CrossCuttingConcerns();
+      cc.PreInvoke = (instanceId, methodName, parameters) => 
+      {
+         preInvokeInfo = methodName + "_preInvokeInfo";
+      };
+      cc.PostInvoke = (instanceId, methodName, parameters) =>
+      {
+         postInvokeInfo = methodName + "_postInvokeInfo";
+      };
+      cc.ExceptionHandler = (instanceId, methodName, parameters, exception) =>
+      {
+         exceptionHandlerInfo = methodName + "_exceptionHandlerInfo";
+         return false; //do not throw
+      };
+      var t = Interceptor.Intercept<ISimpleMath>(new SimpleMath(), cc);
+      var a = t.Add(1, 2);
+   
+      Assert.IsNotNullOrEmpty(preInvokeInfo);
+      Assert.IsNotNullOrEmpty(postInvokeInfo);
+      Assert.IsNullOrEmpty(exceptionHandlerInfo);
+   
+      var b = t.Divide(4, 0);
+   
+      Assert.IsNotNullOrEmpty(preInvokeInfo);
+      Assert.IsNotNullOrEmpty(postInvokeInfo);
+      Assert.IsNotNullOrEmpty(exceptionHandlerInfo);
+   }
+```
 
 As you can see, each cross cutting concern is an Action or Func delegate. The test code demonstrates their use. Of course, you would want to do something more useful that what you see in the test code.
