@@ -4,26 +4,24 @@ MSDN defines primitive types as: Boolean, Byte, SByte, Int16, UInt16, Int32, UIn
 
 '''Examples of supported ByRef parameters'''
 
-<syntaxhighlight lang=csharp>
-public interface IByRefExamples
-{
-   TestResponse Get(Guid id, string label, double weight, out long quantity);
-   long TestLong(out long id1, out long id2);
-   List<string> GetItems(Guid id, out TestResponse response, int[] vals);
-}
-</syntaxhighlight>
-
+```C#
+   public interface IByRefExamples
+   {
+      TestResponse Get(Guid id, string label, double weight, out long quantity);
+      long TestLong(out long id1, out long id2);
+      List<string> GetItems(Guid id, out TestResponse response, int[] vals);
+   }
+```
 
 '''These will throw an exception'''
 
-<syntaxhighlight lang=csharp>
-public interface IByRefBadExamples
-{
-   TestResponse Get(Guid id, string label, double weight, out decimal quantity);
-   long TestLong(out long id1, out Guid id2);
-}
-</syntaxhighlight>
-
+```C#
+   public interface IByRefBadExamples
+   {
+      TestResponse Get(Guid id, string label, double weight, out decimal quantity);
+      long TestLong(out long id1, out Guid id2);
+   }
+```
 
 While we do not often recommend the use of ByRef parameters in a service interface, in part because there is no other service library that supports them, sometimes there are advantages to using an out parameter of an int with a return type of a string or any other simple type that will serialize very fast.
 
