@@ -2,24 +2,25 @@ ServiceWire serializes simple value types much faster than complex types. Comple
 
 These types from the System namespace serialize very fast without the use of the BinaryFormatter are:
 
-bool      
-byte      
-sbyte     
-char      
-decimal   
-double    
-float     
-int       
-uint      
-long      
-ulong     
-short     
-ushort    
-string    
-Type      
-Guid      
-DateTime
-
+```C#
+   bool      
+   byte      
+   sbyte     
+   char      
+   decimal   
+   double    
+   float     
+   int       
+   uint      
+   long      
+   ulong     
+   short     
+   ushort    
+   string    
+   Type      
+   Guid      
+   DateTime
+```
 And of course, arrays of all of these types are equally serialized in line, without the use of the BinaryFormatter.
 
 '''Special case: null'''<br />  
