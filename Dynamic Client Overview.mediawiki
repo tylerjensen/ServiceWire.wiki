@@ -3,15 +3,14 @@ ServiceWire does not require that you generate client proxy code. It is done at 
 
 '''What you see when you use it:'''
 
-<syntaxhighlight lang=csharp>
-using (var client = new TcpClient<IMyService>(ipEndpoint))
-{
-    var id = client.GetId("test1", 3.314, 42);
-    int q2 = 4;
-    var response = client.Get(id, "mirror", 4.123, out q2)
-    var list = client.GetItems(id, new int[] { 3, 6, 9 });
-}
-</syntaxhighlight>
+```C#
+   using (var client = new TcpClient<IMyService>(ipEndpoint))
+   {
+       var id = client.GetId("test1", 3.314, 42);
+       int q2 = 4;
+       var response = client.Get(id, "mirror", 4.123, out q2)
+       var list = client.GetItems(id, new int[] { 3, 6, 9 });
+   }
+```
 
-
-Visit the code to see the [https://github.com/duovia/ServiceWire/blob/master/src/ServiceWire/ProxyFactory.cs engine behind the dynamic proxy].
+Visit the code to see the [https://github.com/tylerjensen/ServiceWire/blob/master/src/ServiceWire/ProxyFactory.cs engine behind the dynamic proxy].
