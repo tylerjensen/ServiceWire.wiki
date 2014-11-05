@@ -46,6 +46,7 @@ ServiceWire's dynamically generated proxy will NOT run as x86 on an x64 system. 
 ```C#
    var tcphost = new TcpHost(ipEndpoint, logger, stats);
    tcphost.AddService<IMyService>(myService);
+   tcphost.Open();
 ```
 
 '''Then write your client code to use the service this easily:'''
